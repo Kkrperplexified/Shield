@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shield Aralia | Digital Conservatory</title>
+    <style>
+        :root {
+            --neon-leaf: #56ab2f;
+            --deep-forest: #0b2e24;
+            --white-glass: rgba(255, 255, 255, 0.9);
+            --shadow: 0 10px 30px rgba(0,0,0,0.15);
+            --text-main: #122a22;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Top Navigation */
+        header {
+            background: var(--deep-forest);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 1px; }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--neon-leaf);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover { background: var(--neon-leaf); }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        /* "Popping" Card Style */
+        section {
+            background: var(--white-glass);
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h2 { color: var(--deep-forest); font-size: 1.6rem; border-left: 5px solid var(--neon-leaf); padding-left: 15px; }
+
+        /* Sensory Lab UI */
+        .lab-ui {
+            background: #f0f4f0;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px dashed var(--neon-leaf);
+        }
+
+        .doodad-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .action-btn {
+            background: var(--deep-forest);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 0 #000;
+        }
+
+        .action-btn:active { transform: translateY(3px); box-shadow: none; }
+
+        .slider-box { margin: 20px 0; }
+        input[type=range] { width: 100%; height: 15px; border-radius: 10px; accent-color: var(--neon-leaf); }
+
+        .terminal {
+            background: #1a1a1a;
+            color: #44ff44;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            min-height: 80px;
+            border: 3px solid #333;
+        }
+
+        /* Large fonts for mobile */
+        @media (max-width: 600px) {
+            body { font-size: 18px; }
+            header h1 { font-size: 1.5rem; }
+            .container { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> Shield Aralia Lab</h1>
+    <div class="nav-container">
+        <a href="#botany" class="nav-btn">Botany</a>
+        <a href="#cultivation" class="nav-btn">Care</a>
+        <a href="#sensory" class="nav-btn">Lab</a>
+    </div>
+</header>
+
+<div class="container">
+    
+    <section id="botany">
+        <h2>Botanical Profile</h2>
+        <p>The <strong>Polyscias scutellaria (Also known as Sheild Aralia or Plum Aralia)</strong> is the royalty of the Aralia family. Its name comes from the Greek <em>Polys</em> (many) and <em>skias</em> (shadow/umbrella), referring to its dense, shielding foliage.</p>
+        <p><strong>Did you know?</strong> In Southeast Asian cultures, the cup-shaped leaves were historically used as actual dinner plates or bowls!</p>
+    </section>
+
+    <section id="cultivation">
+        <h2>Cultivation Guide</h2>
+        <p><strong>💧 Hydration:</strong> High. These plants love a humidity level of 60% or higher.</p>
+        <p><strong>☀️ Exposure:</strong> Filtered sunlight. Think "jungle floor" vibes.</p>
+        <p><strong>⚠️ Warning:</strong> They hate being moved. Once you find a spot, leave them there or they will drop their shields in protest!</p>
+    </section>
+
+    <section id="sensory">
+        <h2>🧪 Sensory Lab</h2>
+        <p>Analyze your specimen using the interactive modules below.</p>
+        
+        <div class="lab-ui">
+            <div class="doodad-grid">
+                <button class="action-btn" onclick="lab('smell')">💨 Smell</button>
+                <button class="action-btn" onclick="lab('texture')">✋ Texture</button>
+            </div>
+
+            <div class="slider-box">
+                <label><strong>Chlorophyll Saturation</strong></label>
+                <input type="range" id="sat" min="0" max="100" value="75" oninput="lab('green')">
+            </div>
+
+            <div class="terminal" id="display">
+                SYSTEM IDLE: PLEASE SELECT SENSOR...
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function lab(type) {
+        if(type === 'smell') {
+            display.innerHTML = "> ANALYZING SCENT...<br>> Result: Faintly spicy, woodsy, with a hint of fresh parsley.";
+        } else if(type === 'texture') {
+            display.innerHTML = "> ANALYZING TEXTURE...<br>> Result: Leathery, waxy, thick cuticle detected. 100% Shield Integrity.";
+        } else if(type === 'green') {
+            const val = document.getElementById('sat').value;
+            display.innerHTML = "> SATURATION METER: " + val + "%<br>> Photosynthesis Efficiency: " + (val * 1.2).toFixed(1) + " PPS";
+        }
+    }
+</script>
+
+</body>
+</html>
